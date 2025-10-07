@@ -20,17 +20,25 @@ export default class Usuario2 {
     }
 
     cambiarPin(pinActual,nuevoPin) {
-         pinActual = parseInt(prompt("Ingrese su pin actual:"));
         if (pinActual === this.#pin) {
-            nuevoPin = prompt("Ingrese su nuevo pin:");
             this.#pin = nuevoPin;
-            alert("Pin cambiado con exito");
             return true;
         } else {
-            alert("El pin actual es incorrecto");
             return false;
         }
     }
+
+   cambiarPinDesdeForm(pinActual, nuevoPin) {
+  console.log("Pin Actual default", this.#pin);
+  
+  if (parseInt(pinActual) === this.#pin) {
+    this.#pin = parseInt(nuevoPin);
+    return true;
+  } else {
+    return false;
+  }
+}
+
 
     //Metodos de instancia:
     mostrarInfo(elemento = document.createElement("div")) {
